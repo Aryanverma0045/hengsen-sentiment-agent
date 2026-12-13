@@ -22,7 +22,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from .config import Config  # noqa: E402
-from .utils import get_logger, iso_z  # noqa: E402
+from .utils import get_logger  # noqa: E402
 
 log = get_logger("report")
 

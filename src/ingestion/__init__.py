@@ -10,7 +10,7 @@ def _register(cls):
     return cls
 
 
-from . import (  # noqa: E402  (import order matters: adapters register themselves)
+from . import (  # noqa: E402,F401  (adapters register themselves on import)
     aastocks,
     blind,
     daum_finance,

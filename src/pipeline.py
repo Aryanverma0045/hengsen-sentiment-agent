@@ -29,7 +29,7 @@ from .news.exa import ExaNews
 from .prices import load_prices
 from .report import build_report
 from .utils import (get_logger, iso_z, naive_date, repo_path, setup_logging,
-                    to_utc, write_json, write_jsonl)
+                    write_json, write_jsonl)
 
 log = get_logger("pipeline")
 

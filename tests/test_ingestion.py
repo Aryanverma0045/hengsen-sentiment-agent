@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 from src.config import load_config
 from src.ingestion import ADAPTERS, SourceError, get_source, match_asset

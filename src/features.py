@@ -46,7 +46,6 @@ def posts_to_frame(posts: Iterable[Post], sentiment_cfg: dict) -> pd.DataFrame:
     for post in posts:
         res = score_text(post.text)
         engagement = post.likes + post.comments + post.shares
-        reach = post.author_followers
         rows.append({
             "post_id": post.post_id,
             "source": post.source,
