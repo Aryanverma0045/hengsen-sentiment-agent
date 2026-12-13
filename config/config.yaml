@@ -1,0 +1,203 @@
+# ---------------------------------------------------------------------------
+# HengSeng / CrowdWisdomTrading sentiment agent - configuration
+#
+# IMPORTANT: the `apify_actor` values below are PLACEHOLDERS. No Apify account
+# was used to build this repo and no actor was ever run against live data.
+# Each placeholder must be replaced with an actor ID you are entitled to use
+# (Apify Console -> Actor -> API -> "Actor ID"), or exported as an env var
+# (see .env.example). Live mode refuses to run until they are set.
+# ---------------------------------------------------------------------------
+
+project:
+  timezone: UTC
+  # Window used for the live social/news snapshot (the brief asks for 10 days)
+  lookback_days: 10
+  # In mock mode the cached social history spans this many calendar days, so the
+  # model has a training window. Live mode honours lookback_days (see README).
+  mock_window_days: 140
+  # Price history pulled for feature building + validation
+  history_days: 365
+  # Default mode when neither --mode nor HSA_MODE is set
+  default_mode: mock
+
+model:
+  # Expanding-window walk-forward validation
+  n_folds: 5
+  test_days_per_fold: 20
+  alpha: 1.0            # Ridge regularisation strength
+  min_train_rows: 120
+  # Decision thresholds for the "direction" / "position" columns
+  direction_threshold: 0.0015   # |predicted return| below this -> flat
+  position_conviction: 0.004    # |predicted return| above this -> long/short
+
+sentiment:
+  # Rolling windows (in trading days) applied to the daily sentiment series
+  rolling_windows: [1, 3, 5]
+  # Weight given to author follower count when scoring reach
+  follower_weight: 0.5
+  engagement_weight: 1.0
+
+report:
+  top_n: 10
+  figure_dpi: 150
+  # Palette used by the charts (colour-blind safe)
+  palette: ["#2E5EAA", "#C1553B", "#3E8E7E", "#B58B2A", "#6B5B95"]
+
+# ---------------------------------------------------------------------------
+# Source catalogue. `enabled: true` sources are collected for the exchange
+# that lists them. All nine sources named in the brief are implemented; two
+# per exchange are switched on, as the brief requires.
+# ---------------------------------------------------------------------------
+sources:
+  lihkg:
+    label: LIHKG (HK)
+    kind: apify
+    exchange: hk
+    enabled: true
+    apify_actor: "REPLACE_WITH_LIHKG_ACTOR_ID"
+    actor_hint: "Search Apify Store for 'LIHKG' scrapers; set input.searchTerms to the ticker keywords."
+    mock_file: data/sample/posts_lihkg.jsonl
+    lang: zh-Hant
+    engagement_fields: [likes, comments]
+
+  aastocks:
+    label: AAStocks (HK)
+    kind: apify
+    exchange: hk
+    enabled: true
+    apify_actor: "REPLACE_WITH_AASTOCKS_ACTOR_ID"
+    actor_hint: "Apify Store 'AAStocks' or a generic web-scraper actor pointed at aastocks.com forum pages."
+    mock_file: data/sample/posts_aastocks.jsonl
+    lang: zh-Hant
+    engagement_fields: [likes, comments]
+
+  telegram:
+    label: Telegram public channels (HK)
+    kind: apify
+    exchange: hk
+    enabled: false
+    apify_actor: "REPLACE_WITH_TELEGRAM_ACTOR_ID"
+    actor_hint: "apify/telegram-scraper or similar; input.channels = the public HK finance channels you follow."
+    mock_file: data/sample/posts_telegram.jsonl
+    lang: zh-Hant
+    engagement_fields: [views, forwards]
+
+  futu:
+    label: Futu / Moomoo community (HK)
+    kind: apify
+    exchange: hk
+    enabled: false
+    apify_actor: "REPLACE_WITH_FUTU_ACTOR_ID"
+    actor_hint: "No public actor ships with this repo; needs a signed-in community scraper."
+    mock_file: data/sample/posts_futu.jsonl
+    lang: zh-Hant
+    engagement_fields: [likes, comments]
+
+  etnet:
+    label: ETNet (HK)
+    kind: apify
+    exchange: hk
+    enabled: false
+    apify_actor: "REPLACE_WITH_ETNET_ACTOR_ID"
+    actor_hint: "Generic web-scraper actor on etnet.com.hk news/forum pages."
+    mock_file: data/sample/posts_etnet.jsonl
+    lang: zh-Hant
+    engagement_fields: [likes]
+
+  naver_finance:
+    label: Naver Finance board (KR)
+    kind: apify
+    exchange: kr
+    enabled: true
+    apify_actor: "REPLACE_WITH_NAVER_FINANCE_ACTOR_ID"
+    actor_hint: "Apify Store 'Naver' scrapers; input.targets = finance.naver.com/item/board.naver?code=005930"
+    mock_file: data/sample/posts_naver_finance.jsonl
+    lang: ko
+    engagement_fields: [views, likes]
+
+  blind:
+    label: Blind (KR)
+    kind: apify
+    exchange: kr
+    enabled: true
+    apify_actor: "REPLACE_WITH_BLIND_ACTOR_ID"
+    actor_hint: "Needs an authenticated Blind session; no anonymous actor is reliable."
+    mock_file: data/sample/posts_blind.jsonl
+    lang: ko
+    engagement_fields: [likes, comments]
+
+  daum_finance:
+    label: Daum Finance (KR)
+    kind: apify
+    exchange: kr
+    enabled: false
+    apify_actor: "REPLACE_WITH_DAUM_ACTOR_ID"
+    actor_hint: "Generic web-scraper actor on finance.daum.net discussion pages."
+    mock_file: data/sample/posts_daum_finance.jsonl
+    lang: ko
+    engagement_fields: [likes]
+
+  kakaotalk:
+    label: KakaoTalk open chat (KR)
+    kind: apify
+    exchange: kr
+    enabled: false
+    apify_actor: "REPLACE_WITH_KAKAOTALK_ACTOR_ID"
+    actor_hint: "Requires a Kakao account session; treat as out of scope for a public actor."
+    mock_file: data/sample/posts_kakaotalk.jsonl
+    lang: ko
+    engagement_fields: [messages]
+
+news:
+  provider: exa
+  endpoint: "https://api.exa.ai/search"
+  num_results_per_ticker: 8
+  lookback_days: 10
+  # In mock mode the cached social history spans this many calendar days, so the
+  # model has a training window. Live mode honours lookback_days (see README).
+  mock_window_days: 140
+  mock_file: data/sample/news_exa.jsonl
+  query_template: "{name} {ticker} stock news"
+
+exchanges:
+  hk:
+    label: Hong Kong (HKEX)
+    currency: HKD
+    sources: [lihkg, aastocks]
+    assets:
+      - ticker: "0700.HK"
+        name: "Tencent Holdings"
+        keywords: ["騰訊", "腾讯", "Tencent", "0700", "700.HK"]
+      - ticker: "9988.HK"
+        name: "Alibaba Group"
+        keywords: ["阿里巴巴", "阿里", "Alibaba", "9988", "BABA"]
+      - ticker: "3690.HK"
+        name: "Meituan"
+        keywords: ["美團", "美团", "Meituan", "3690"]
+      - ticker: "1299.HK"
+        name: "AIA Group"
+        keywords: ["友邦", "AIA", "1299"]
+      - ticker: "0005.HK"
+        name: "HSBC Holdings"
+        keywords: ["滙豐", "汇丰", "HSBC", "0005", "5.HK"]
+
+  kr:
+    label: Korea (KRX)
+    currency: KRW
+    sources: [naver_finance, blind]
+    assets:
+      - ticker: "005930.KS"
+        name: "Samsung Electronics"
+        keywords: ["삼성전자", "삼전", "Samsung", "005930"]
+      - ticker: "000660.KS"
+        name: "SK Hynix"
+        keywords: ["SK하이닉스", "하이닉스", "Hynix", "000660"]
+      - ticker: "035420.KS"
+        name: "NAVER"
+        keywords: ["네이버", "NAVER", "035420"]
+      - ticker: "005380.KS"
+        name: "Hyundai Motor"
+        keywords: ["현대차", "현대자동차", "Hyundai", "005380"]
+      - ticker: "051910.KS"
+        name: "LG Chem"
+        keywords: ["LG화학", "LG Chem", "051910"]

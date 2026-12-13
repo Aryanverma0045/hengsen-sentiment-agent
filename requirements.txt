@@ -1,0 +1,17 @@
+# Core runtime
+pandas>=2.0
+numpy>=1.24
+PyYAML>=6.0
+requests>=2.31
+
+# Modelling
+scikit-learn>=1.3
+
+# Reporting
+matplotlib>=3.7
+
+# Live-mode only (not needed for MOCK_MODE; imported lazily)
+yfinance>=0.2.40
+
+# Dev
+pytest>=7.4

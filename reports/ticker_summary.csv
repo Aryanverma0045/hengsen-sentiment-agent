@@ -1,0 +1,11 @@
+ticker,asset_name,exchange,as_of,current_price,predicted_next_close,expected_change_pct,direction,position_recommendation,sentiment_score,sentiment_label,sentiment_weighted,mentions_10d,news_items_10d,support_20d,resistance_20d
+0700.HK,Tencent Holdings,hk,2026-12-11,492.79,492.99,0.04,flat,flat,-0.0454,neutral,-0.0454,59,5,488.83,590.63
+0005.HK,HSBC Holdings,hk,2026-12-11,65.09,65.09,0.01,flat,flat,0.1852,bullish,0.1852,58,3,63.56,69.98
+3690.HK,Meituan,hk,2026-12-11,99.1,99.49,0.39,up,flat,0.4974,bullish,0.4974,53,2,78.21,99.92
+9988.HK,Alibaba Group,hk,2026-12-11,94.46,94.49,0.04,flat,flat,0.0145,neutral,0.0145,48,3,93.28,105.2
+1299.HK,AIA Group,hk,2026-12-11,58.56,58.49,-0.11,flat,flat,-0.0693,neutral,-0.0693,46,3,57.97,68.63
+005930.KS,Samsung Electronics,kr,2026-12-11,56255.0,55955.99,-0.53,down,short,0.0031,neutral,0.0553,70,3,55846.0,61144.0
+035420.KS,NAVER,kr,2026-12-11,204901.0,206196.72,0.63,up,long,-0.2501,bearish,-1.0483,60,2,193548.0,213283.0
+005380.KS,Hyundai Motor,kr,2026-12-11,245586.0,246468.88,0.36,up,flat,0.6067,bullish,2.0523,56,4,210572.0,248430.0
+051910.KS,LG Chem,kr,2026-12-11,256040.0,255927.56,-0.04,flat,flat,0.3857,bullish,1.4045,48,4,249714.0,281674.0
+000660.KS,SK Hynix,kr,2026-12-11,201517.0,201966.07,0.22,up,flat,0.3683,bullish,1.3607,45,4,172416.0,202156.0
